@@ -1,79 +1,32 @@
-# Space Debris Risk Detection
+# Space Debris Detection — Streamlit App
 
-Streamlit deployment package for the Space Debris Detection notebook.
+## Deployment
 
-## Folder structure
+### Streamlit Community Cloud
 
-```text
-space_debris_streamlit/
-+-- app.py
-+-- app/
-|   +-- __init__.py
-|   +-- model_utils.py
-+-- data/
-|   +-- space_debris_uncleaned.csv
-+-- models/
-|   +-- space_debris_model.joblib
-+-- scripts/
-|   +-- train_model.py
-+-- .streamlit/
-|   +-- config.toml
-+-- .gitignore
-+-- README.md
-+-- requirements.txt
+1. Push this folder to a GitHub repo (keep the files at the **root** of the repo, or set the main module path accordingly in the Streamlit dashboard).
+2. In **Streamlit Cloud → App settings**, set:
+   - **Main file path**: `app.py`
+   - Python version is controlled by `runtime.txt` — it pins **Python 3.11**.
+3. Click **Deploy**. All dependencies are installed from `requirements.txt`.
+
+> **Why `runtime.txt`?**  
+> Streamlit Cloud was picking up Python 3.14 automatically, which doesn't have
+> binary wheels for `xgboost`, `scikit-learn`, or `joblib` yet. `runtime.txt`
+> forces Python 3.11, which has full wheel support for all packages.
+
+## Usage
+
+1. Open the deployed app.
+2. Upload your `space_debris_uncleaned.csv` via the sidebar.
+3. Navigate through **Overview → EDA → Model Training & Evaluation → Predict**.
+
+## File structure
+
 ```
-
-## Run locally
-
-```bash
-cd space_debris_streamlit
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python scripts/train_model.py
-streamlit run app.py
+sdd/
+├── app.py            # Main Streamlit application
+├── requirements.txt  # Pinned dependencies
+├── runtime.txt       # Pins Python 3.11 for Streamlit Cloud
+└── README.md
 ```
-
-The app will open at `http://localhost:8501`.
-
-## Deploy on Streamlit Community Cloud
-
-1. Create a new GitHub repository.
-2. Upload or push the contents of this `space_debris_streamlit` folder. Make sure `app.py`, `requirements.txt`, and `runtime.txt` are visible in the repository root.
-3. Go to [Streamlit Community Cloud](https://share.streamlit.io/).
-4. Click **New app**.
-5. Select your repository, branch, and set the main file path to `app.py`.
-6. Click **Deploy**.
-
-If Streamlit Cloud says `ModuleNotFoundError` for `plotly`, `pandas`, `sklearn`, or `joblib`, your `requirements.txt` is not in the same GitHub folder level as `app.py`. Move it to the root of the repository and reboot the app from **Manage app**.
-
-The saved model is already included in `models/space_debris_model.joblib`. It is compressed so it stays under GitHub's normal file-size limit. If you update the dataset later, rerun:
-
-```bash
-python scripts/train_model.py
-```
-
-Then commit the updated model file.
-
-## GitHub commands
-
-From inside `space_debris_streamlit`:
-
-```bash
-git init
-git add .
-git commit -m "Add Streamlit space debris risk app"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub details.
-
-## What the app does
-
-- Cleans the original space debris dataset.
-- Engineers orbital risk features used in the notebook.
-- Trains a Random Forest classifier.
-- Lets users enter debris/orbital measurements and predict `Low`, `Medium`, or `High` risk.
-- Includes charts for altitude, debris type, and risk distribution.

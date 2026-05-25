@@ -1,32 +1,40 @@
-# Space Debris Detection — Streamlit App
+# Space Debris Risk Detection
 
-## Deployment
+Final lightweight Streamlit deployment folder.
 
-### Streamlit Community Cloud
+This version avoids heavy deployment dependencies such as `plotly`, `pandas`, `numpy`, `scikit-learn`, and `joblib`. It uses Python's standard library plus Streamlit, so Streamlit Cloud starts much faster.
 
-1. Push this folder to a GitHub repo (keep the files at the **root** of the repo, or set the main module path accordingly in the Streamlit dashboard).
-2. In **Streamlit Cloud → App settings**, set:
-   - **Main file path**: `app.py`
-   - Python version is controlled by `runtime.txt` — it pins **Python 3.11**.
-3. Click **Deploy**. All dependencies are installed from `requirements.txt`.
+## GitHub root structure
 
-> **Why `runtime.txt`?**  
-> Streamlit Cloud was picking up Python 3.14 automatically, which doesn't have
-> binary wheels for `xgboost`, `scikit-learn`, or `joblib` yet. `runtime.txt`
-> forces Python 3.11, which has full wheel support for all packages.
-
-## Usage
-
-1. Open the deployed app.
-2. Upload your `space_debris_uncleaned.csv` via the sidebar.
-3. Navigate through **Overview → EDA → Model Training & Evaluation → Predict**.
-
-## File structure
-
+```text
+app.py
+requirements.txt
+runtime.txt
+README.md
+space_debris_uncleaned.csv
+.streamlit/
 ```
-sdd/
-├── app.py            # Main Streamlit application
-├── requirements.txt  # Pinned dependencies
-├── runtime.txt       # Pins Python 3.11 for Streamlit Cloud
-└── README.md
+
+## Run locally
+
+```bash
+cd space_debris_streamlit_light
+pip install -r requirements.txt
+streamlit run app.py
 ```
+
+## Deploy on Streamlit Cloud
+
+1. Create a GitHub repository.
+2. Upload only the contents of this folder.
+3. Confirm `app.py`, `requirements.txt`, `runtime.txt`, and `space_debris_uncleaned.csv` are visible in the repository root.
+4. In Streamlit Cloud, set the main file path to `app.py`.
+5. Deploy or reboot the app.
+
+## Why this version is safer
+
+- Total folder size is under GitHub limits.
+- No model file over 100 MB.
+- No scikit-learn installation delay.
+- No Plotly dependency error.
+- No nested app folder import issue.
